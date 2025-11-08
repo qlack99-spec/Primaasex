@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primaasux - Toko Baju Jersey Custom</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset dan Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header dan Navigasi */
+        header {
+            background-color: #8B4513; /* Coklat */
+            color: #fff;
+            padding: 10px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #FFFF00; /* Kuning */
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+        .nav-links li {
+            margin-left: 30px;
+        }
+        .nav-links a {
+            color: #fff;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #FFFF00; /* Kuning */
+        }
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: #fff;
+            margin: 3px 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to right, #808080, #8B4513); /* Abu-abu ke coklat */
+            color: #fff;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+        .btn {
+            background-color: #FFFF00; /* Kuning */
+            color: #333;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #FFD700; /* Kuning lebih gelap */
+        }
+
+        /* Section */
+        section {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #8B4513; /* Coklat */
+        }
+
+        /* Produk */
+        .produk {
+            background-color: #fff;
+        }
+        .produk-slider {
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #8B4513 #f4f4f4;
+        }
+        .produk-slider::-webkit-scrollbar {
+            height: 8px;
+        }
+        .produk-slider::-webkit-scrollbar-track {
+            background: #f4f4f4;
+        }
+        .produk-slider::-webkit-scrollbar-thumb {
+            background: #8B4513;
+            border-radius: 4px;
+        }
+        .produk-container {
+            display: flex;
+            gap: 20px;
+            min-width: max-content;
+            padding: 20px 0;
+        }
+        .produk-item {
+            flex: 0 0 300px;
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .produk-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .produk-item h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #8B4513;
+        }
+
+        /* Tentang Kami */
+        .tentang {
+            background-color: #808080; /* Abu-abu */
+            color: #fff;
+        }
+        .tentang p {
+            text-align: center;
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Kontak */
+        .kontak {
+            background-color: #fff;
+        }
+        .kontak-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .kontak-item {
+            text-align: center;
+        }
+        .kontak-item h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #8B4513;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #8B4513;
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .footer-section {
+            margin: 20px;
+        }
+        .footer-section h3 {
+            margin-bottom: 10px;
+            color: #FFFF00;
+        }
+        .social-links a {
+            margin: 0 10px;
+            font-size: 24px;
+            color: #fff;
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: #8B4513;
+                padding: 20px 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links li {
+                margin: 10px 0;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+            .hero p {
+                font-size: 18px;
+            }
+            .produk-item {
+                flex: 0 0 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Primaasux</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#produk">Produk</a></li>
+                <li><a href="#tentang">Tentang Kami</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+            <div class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Primaasux</h1>
+            <p>Desain Sendiri Jersey Impianmu!</p>
+            <a href="https://wa.me/6283872352124" class="btn">Pesan Sekarang</a>
+        </div>
+    </section>
+
+    <section id="produk" class="produk">
+        <div class="container">
+            <h2 class="section-title">Produk Kami</h2>
+            <div class="produk-slider">
+                <div class="produk-container">
+                    <div class="produk-item">
+                        <img src="https://via.placeholder.com/300x200?text=Jersey+Custom+1" alt="Jersey Custom 1">
+                        <h3>Jersey Custom Klasik</h3>
+                        <p>Desain klasik dengan bahan berkualitas tinggi.</p>
+                    </div>
+                    <div class="produk-item">
+                        <img src="https://via.placeholder.com/300x200?text=Jersey+Custom+2" alt="Jersey Custom 2">
+                        <h3>Jersey Custom Modern</h3>
+                        <p>Desain modern untuk gaya terkini.</p>
+                    </div>
+                    <div class="produk-item">
+                        <img src="https://via.placeholder.com/300x200?text=Jersey+Custom+3" alt="Jersey Custom 3">
+                        <h3>Jersey Custom Premium</h3>
+                        <p>Bahan premium untuk kenyamanan maksimal.</p>
+                    </div>
+                    <div class="produk-item">
+                        <img src="https://via.placeholder.com/300x200?text=Jersey+Custom+4" alt="Jersey Custom 4">
+                        <h3>Jersey Custom Sporty</h3>
+                        <p>Desain sporty untuk aktivitas olahraga.</p>
+                    </div>
+                    <div class="produk-item">
+                        <img src="https://via.placeholder.com/300x200?text=Jersey+Custom+5" alt="Jersey Custom 5">
+                        <h3>Jersey Custom Casual</h3>
+                        <p>Desain casual untuk sehari-hari.</p>
+                    </div>
+                    <div class="produk-item">
+                        <img src="https://via.placeholder.com/300x200?text=Jersey+Custom+6" alt="Jersey Custom 6">
+                        <h3>Jersey Custom Vintage</h3>
+                        <p>Desain vintage dengan sentuhan klasik.</p>
+                    </div>
+                    <div class="produk-item">
+                        <img src="https://via.placeholder.com/300x200?text=Jersey+Custom+7" alt="Jersey Custom 7">
+                        <h3>Jersey Custom Neon</h3>
+                        <p>Desain neon untuk tampilan mencolok.</p>
+                    </div>
+                    <div class="produk-item">
+                        <img src="https://via.placeholder.com/300x200?text=Jersey+Custom+8" alt="Jersey Custom 8">
+                        <h3>Jersey Custom Minimalist</h3>
+                        <p>Desain minimalist yang elegan.</p>
+                    </div>
+                    <div class="produk-item">
+                        <img src="https://via.placeholder.com/300x200?text=Jersey+Custom+9" alt="Jersey Custom 9">
+                        <h3>Jersey Custom Graphic</h3>
+                        <p>Desain dengan grafis kreatif.</p>
+                    </div>
+                    <div class="produk-item">
+                        <img src="https://via.placeholder.com/300x200?text=Jersey+Custom+10" alt="Jersey Custom 10">
+                        <h3>Jersey Custom Team</h3>
+                        <p>Desain khusus untuk tim olahraga.</p>
+                    </div>
+                    <div class="produk-item">
+                        <img src="https://via.placeholder.com/300x200?text=Jersey+Custom+11" alt="Jersey Custom 11">
+                        <h3>Jersey Custom Retro</h3>
+                        <p>Desain retro yang nostalgia.</p>
+                    </div>
+                    <div class="produk-item">
+                        <img src="https://via.placeholder.com/300x200?text=Jersey+Custom+12" alt="Jersey Custom 12">
+                        <h3>Jersey Custom Exclusive</h3>
+                        <p>Desain eksklusif untuk yang unik.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tentang" class="tentang">
+        <div class="container">
+            <h2 class="section-title">Tentang Kami</h2>
+            <p>Primaasux adalah toko online spesialis baju jersey custom. Kami menawarkan berbagai desain dan ukuran yang bisa disesuaikan dengan keinginan pelanggan. Pesan desain sendiri melalui WhatsApp kami dan dapatkan jersey impianmu!</p>
+        </div>
+    </section>
+
+    <section id="kontak" class="kontak">
+        <div class="container">
+            <h2 class="section-title">Kontak Kami</h2>
+            <div class="kontak-info">
+                <div class="kontak-item">
+                    <h3>Alamat</h3>
+                    <p>Jl. Sederhana 32A</p>
+                </div>
+                <div class="kontak-item">
+                    <h3>Jam Buka</h3>
+                    <p>05:00 - 18:00</p>
+                </div>
+                <div class="kontak-item">
+                    <h3>WhatsApp</h3>
+                    <p>083872352124</p>
+                    <a href="https://wa.me/6283872352124" class="btn">Chat Sekarang</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Primaasux</h3>
+                    <p>Toko Baju Jersey Custom</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <p>Alamat: Jl. Sederhana 32A</p>
+                    <p>Jam Buka: 05:00 - 18:00</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Media Sosial</h3>
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">Twitter</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript untuk toggle menu di mobile
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth scroll untuk navigasi
+        document.querySelectorAll('.nav-links a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+                navLinks.classList.remove('active'); // Tutup menu setelah klik
+            });
+        });
+    </script>
+</body>
+</html>
